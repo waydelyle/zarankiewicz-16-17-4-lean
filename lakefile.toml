@@ -1,0 +1,15 @@
+name = "Zarankiewicz1617"
+defaultTargets = ["Zarankiewicz1617"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LeapsInBounds"
+globs = ["LeapsInBounds.+"]
+
+[[lean_lib]]
+name = "Zarankiewicz1617"
+globs = ["Zarankiewicz1617.+"]

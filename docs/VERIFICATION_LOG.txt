@@ -1,0 +1,253 @@
+$ lean --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS trusted statement SHA-256: 310c3a6ed4de4ec0868e881f0d77ad22c26361030f2d19326f2d9cc4e66a3bca
+PASS source scan (65 Lean files: zero sorry, zero native_decide, zero axioms)
+$ lake build LeapsInBounds Zarankiewicz1617
+⚠ [1621/1733] Replayed Zarankiewicz1617.Basic
+warning: Zarankiewicz1617/Basic.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1622/1733] Ran Zarankiewicz1617.Basic:irArts
+warning: Zarankiewicz1617/Basic.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1623/1733] Replayed Zarankiewicz1617.Projection
+warning: Zarankiewicz1617/Projection.lean:242:24: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Zarankiewicz1617/Projection.lean:421:29: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h4] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Projection.lean:463:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Zarankiewicz1617/Projection.lean:466:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Zarankiewicz1617/Projection.lean:810:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Zarankiewicz1617/Projection.lean:818:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Zarankiewicz1617/Projection.lean:828:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Zarankiewicz1617/Projection.lean:834:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Zarankiewicz1617/Projection.lean:825:24: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [heq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Projection.lean:848:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Zarankiewicz1617/Projection.lean:849:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Zarankiewicz1617/Projection.lean:851:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Zarankiewicz1617/Projection.lean:852:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Zarankiewicz1617/Projection.lean:856:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Zarankiewicz1617/Projection.lean:1020:41: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Zarankiewicz1617/Projection.lean:1020:45: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Zarankiewicz1617/Projection.lean:1024:29: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Zarankiewicz1617/Projection.lean:1020:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Zarankiewicz1617/Projection.lean:1024:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Zarankiewicz1617/Projection.lean:1373:35: This simp argument is unused:
+  hlt0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Projection.lean:1375:76: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [colBits.go, List.length_cons, hne0, ↓reduceIte, hcond, Nat.sub_self, List.getElem_cons_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Projection.lean:1379:52: This simp argument is unused:
+  Nat.testBit_two_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.testBit_or, Nat.shiftLeft_eq, hrec']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Projection.lean:1391:34: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hgt, hgt2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Projection.lean:1419:25: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Zarankiewicz1617/Projection.lean:1627:61: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hMc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Projection.lean:1719:67: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Zarankiewicz1617/Projection.lean:1770:74: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Zarankiewicz1617/Projection.lean:1719:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Zarankiewicz1617/Projection.lean:1770:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [1697/1733] Replayed Zarankiewicz1617.Degrees17
+warning: Zarankiewicz1617/Degrees17.lean:217:22: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Degrees17.lean:228:30: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Degrees17.lean:243:26: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Degrees17.lean:499:22: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcond] at hok
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Degrees17.lean:666:21: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Zarankiewicz1617/Degrees17.lean:686:21: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1717/1733] Replayed Zarankiewicz1617.Order17
+warning: Zarankiewicz1617/Order17.lean:376:54: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Zarankiewicz1617/Order17.lean:376:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (1733 jobs).
+PASS lake build (1.04s)
+$ lake env lean official/DirectType.lean
+Zarankiewicz1617.upper163_of_upper145 : LeapsInBounds.Zarankiewicz.UpperBound 15 4 145 →
+  LeapsInBounds.Zarankiewicz.UpperBound 16 4 163
+Zarankiewicz1617.upper181_of_upper145 : LeapsInBounds.Zarankiewicz.UpperBound 15 4 145 →
+  LeapsInBounds.Zarankiewicz.UpperBound 17 4 181
+'Zarankiewicz1617.upper163_of_upper145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zarankiewicz1617.upper181_of_upper145' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DirectType.lean (1.57s)
+$ lake env lean --run scripts/check_proofs.lean
+Replaying 5908 declarations across 62 proof modules through the Lean 4 kernel...
+PASS kernel replay (5908 declarations accepted by Lean 4.36.0 kernel)
+PASS theorem Zarankiewicz1617.upper163_of_upper145
+  module=Zarankiewicz1617.Main syntacticEq=true kernelDefEq=true
+  axioms=[Classical.choice, Quot.sound, propext]
+  negative control rejected: UpperBound 16 4 162
+  negative control rejected: UpperBound 16 4 164
+PASS theorem Zarankiewicz1617.upper181_of_upper145
+  module=Zarankiewicz1617.Main syntacticEq=true kernelDefEq=true
+  axioms=[Classical.choice, Quot.sound, propext]
+  negative control rejected: UpperBound 17 4 180
+  negative control rejected: UpperBound 17 4 182
+ALL KERNEL REPLAY, TYPE, AND AXIOM CHECKS PASSED.
+PASS full kernel replay and type/axiom audit (1229.23s)
+ALL VERIFICATION CHECKS PASSED.
+
+========================================================================
+Separate check: C++20 byte-for-byte certificate regeneration (36s)
+Command: python3 -c "import verify; verify.check_regenerate()"
+========================================================================
+$ c++ -O3 -std=c++20 tools/gen_certs.cpp -o <tmp>/gen_certs
+$ <tmp>/gen_certs <tmp>/gen
+Emitted LookupCommon.lean, Lookup4.lean, Lookup6.lean, Lookup8.lean
+=== Generating Case 16 (n=16, delta=10, load>=100, target=164) ===
+  DFS done: total_nodes=55297, cuts=34212, terminals=33, tree_size=89509, modes=[1,51277,3986]
+  Sharding: extracted 795 tasks (max_task=1864), root residual size=1652
+  Comp done: 33 terminals, comp_nodes=341, total_quads=7315
+=== Generating Case 17 (n=17, delta=9, load>=106, target=182) ===
+  DFS done: total_nodes=65406, cuts=39674, terminals=486, tree_size=105080, modes=[0,63879,1041]
+  Sharding: extracted 713 tasks (max_task=2189), root residual size=1562
+  Comp done: 486 terminals, comp_nodes=1329, total_quads=40135
+ALL CERTIFICATES GENERATED SUCCESSFULLY!
+PASS C++20 regeneration matched all 54 generated Lean files byte-for-byte
+
+========================================================================
+Separate check: official/Official.lean interface check (12s)
+Note: Compiled official/Official.lean against a temporary Official10.lean
+interface stub declaring
+  axiom Zarankiewicz15.official_upper145 : LeapsInBounds.Zarankiewicz.UpperBound 15 4 145
+matching yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729
+(lean/optional/Official10.lean) without re-running yuon145's 4-hour
+Board15.ndjson replay.
+========================================================================
+Zarankiewicz1617.official_upper163 : LeapsInBounds.Zarankiewicz.UpperBound 16 4 163
+Zarankiewicz1617.official_upper181 : LeapsInBounds.Zarankiewicz.UpperBound 17 4 181
+'Zarankiewicz1617.official_upper163' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Zarankiewicz15.official_upper145]
+'Zarankiewicz1617.official_upper181' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Zarankiewicz15.official_upper145]
+Upstream check_lean.lean (interface-stub check): {"zarankiewicz-16-4-upper-163":"Proof uses disallowed axioms: [Zarankiewicz15.official_upper145]","zarankiewicz-17-4-upper-181":"Proof uses disallowed axioms: [Zarankiewicz15.official_upper145]"}
