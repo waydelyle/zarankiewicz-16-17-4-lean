@@ -43,23 +43,29 @@ Zarankiewicz1617.official_upper181 :
 
 - `python3 verify.py` verifies the Lean 4.36.0 toolchain, checks the trusted statement SHA-256, scans all Lean source files for forbidden tokens (`sorry`, `native_decide`, `axiom`, `implemented_by`, `unsafe`), builds `LeapsInBounds` and `Zarankiewicz1617`, runs `official/DirectType.lean`, and runs [`scripts/check_proofs.lean`](scripts/check_proofs.lean) to replay every declaration across all `Zarankiewicz1617.*` modules through `Environment.replay`, check types against `LeapsInBounds.Zarankiewicz.UpperBound` (with negative controls), and walk transitive axiom dependencies directly.
 - `python3 verify.py --regenerate` recompiles [`tools/gen_certs.cpp`](tools/gen_certs.cpp) and verifies that all generated Lean certificate files (`Terminals16.lean`, `Terminals17.lean`, `Comp16/*`, `Walk16/*`, `Comp17/*`, `Walk17/*`) match byte-for-byte.
-- `python3 verify.py --official10-dir <DIR>` compiles [`official/Official.lean`](official/Official.lean) against a directory containing `Official10.olean` from `yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729`, replays `Official` and all `Zarankiewicz1617.*` modules through the kernel, and checks `official_upper163` and `official_upper181` with the verbatim upstream [`scripts/check_lean.lean`](scripts/check_lean.lean) from `daniel-munro/leaps-in-bounds`.
-- Note on `Official10.olean` and recorded runtimes: local verification recorded in [`docs/VERIFICATION_LOG.txt`](docs/VERIFICATION_LOG.txt) built and kernel-replayed 100% of `Zarankiewicz1617` (`5,908` declarations across `62` proof modules in `1,229.23s` on Apple Silicon, `upper163_of_upper145` and `upper181_of_upper145` depending only on `[propext, Classical.choice, Quot.sound]`), verified byte-identical C++20 regeneration of all `54` generated Lean files in `36s`, and tested `official/Official.lean` plus upstream `scripts/check_lean.lean` against an interface stub matching `yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729` (`lean/optional/Official10.lean`) without re-running `yuon145`'s 4-hour `Board15.ndjson` replay. Note also that `verify.py` received a one-line `-R official` fix in `check_official_bridge` (used only with `--official10-dir`) after the main `python3 verify.py` replay run; no Lean source file or `scripts/check_proofs.lean` changed after the replay.
+- `python3 verify.py --official10-dir <DIR>` compiles [`official/Official.lean`](official/Official.lean) against a directory containing `Official10.olean` from `yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729` (auto-detecting the sibling `work/olean` directory for `Exact15.olean`, or accepting `--exact15-dir`), replays `Official` and all `Zarankiewicz1617.*` modules (`5,910` declarations across `63` proof modules) through `Environment.replay`, verifies `#print axioms` and transitive axiom dependencies for `official_upper163` and `official_upper181`, and runs the verbatim upstream [`scripts/check_lean.lean`](scripts/check_lean.lean) checking functions (`Cert.ofJson`, `check`, and `disallowedAxioms`, SHA-256 `671b5b0594e0d254be960607d185eff8048f878e5aa616d1b549fec0649978dd`).
+- Recorded end-to-end verification in [`docs/VERIFICATION_LOG.txt`](docs/VERIFICATION_LOG.txt): built `Exact15.olean` (all `3,538` source files) and `Official10.olean` from `yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729` (`PASS Official10 and Z15BridgeAudit.certified`), then ran `python3 verify.py --official10-dir ../zarankiewicz-15-4-lean/lean/board-check --regenerate` end-to-end on Apple Silicon. Lean 4.36.0 replayed all `5,910` declarations across `63` proof modules in `827.34s`, confirmed `upper163_of_upper145`, `upper181_of_upper145`, `official_upper163`, and `official_upper181` all match `LeapsInBounds.Zarankiewicz.UpperBound` syntactically and by kernel definitional equality with only `[Classical.choice, Quot.sound, propext]` (rejecting all `6` negative controls), passed verbatim upstream `scripts/check_lean.lean` (`check` + `disallowedAxioms` returned `{}` in `132.34s`), and matched all `54` regenerated C++20 Lean files byte-for-byte.
 
 ## Quick Reproduction
 
-Prerequisites: `elan` with Lean `v4.36.0` (installed automatically via [`lean-toolchain`](lean-toolchain)), Python 3, and (only for `--regenerate`) a C++20 compiler.
+Prerequisites: `elan` with Lean `v4.36.0` (installed automatically via [`lean-toolchain`](lean-toolchain)), Python 3.11+, and (only for `--regenerate`) a C++20 compiler.
+
+### Implication theorems only
 
 ```bash
 lake exe cache get
 python3 verify.py
 ```
 
-Optional checks:
+### Full end-to-end check including `Official10.olean` and `official/Official.lean`
 
 ```bash
-python3 verify.py --regenerate
-python3 verify.py --official10-dir /path/to/yuon145-official10-oleans
+lake exe cache get
+lake build LeapsInBounds Zarankiewicz1617
+git clone https://github.com/yuon145/zarankiewicz-15-4-lean.git ../zarankiewicz-15-4-lean
+git -C ../zarankiewicz-15-4-lean checkout bf61568638dc4dde8e34e8462eccf5438e3e4729
+(cd ../zarankiewicz-15-4-lean && python3 -B verify.py inspect && cd lean && python3 -B check.py build --work work -j 1 && python3 -B official/check_bridge.py . work/olean board-check --mathlib-cache "$OLDPWD")
+python3 verify.py --official10-dir ../zarankiewicz-15-4-lean/lean/board-check --regenerate
 ```
 
 ## Repository Layout

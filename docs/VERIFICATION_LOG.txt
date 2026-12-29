@@ -1,3 +1,47 @@
+========================================================================
+Step 1: Build real Official10.olean from yuon145/zarankiewicz-15-4-lean
+Commit: bf61568638dc4dde8e34e8462eccf5438e3e4729
+Commands:
+  python3 -B verify.py inspect
+  cd lean
+  python3 -B check.py build --work work -j 6
+  python3 -B official/check_bridge.py . work/olean board-check \
+    --mathlib-cache /path/to/zarankiewicz-16-17-4-lean
+========================================================================
+PASS full manifest
+PASS 3538 Lean input files and witness
+PASS Exact15 3538
+'Zarankiewicz15.exact145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zarankiewicz15.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zarankiewicz15.z15_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zarankiewicz15.by_injections' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ python3 -B official/check_bridge.py . work/olean board-check --mathlib-cache ../zarankiewicz-16-17-4-lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA256 310c3a6ed4de4ec0868e881f0d77ad22c26361030f2d19326f2d9cc4e66a3bca LeapsInBounds/Statements/Zarankiewicz.lean
+SHA256 eb35b5b754f9949b57fab11c3d9da0a59fc897a913c8e90c5ef527977f06bce5 OfficialDefs.lean
+SHA256 bad5e535db25aa971142e3333b01d424ac36a4101a5f19bade1eba18cee23fb2 Official10.lean
+SHA256 818c11ec79479b52e3829fbd97f46cda79152c5f4a2cb5852574e8eb46e20512 Expected10.lean
+Building LeapsInBounds/Statements/Zarankiewicz.lean
+Building OfficialDefs.lean
+Building Official10.lean
+'Zarankiewicz15.official_upper145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zarankiewicz15.official_lower145' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Expected10.lean
+Zarankiewicz15.official_upper145 : LeapsInBounds.Zarankiewicz.UpperBound 15 4 145
+Zarankiewicz15.official_lower145 : LeapsInBounds.Zarankiewicz.LowerBound 15 4 145
+'Zarankiewicz15.official_upper145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zarankiewicz15.official_lower145' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z15BridgeAudit.certified : And (LeapsInBounds.Zarankiewicz.LowerBound 15 4 145)
+  (LeapsInBounds.Zarankiewicz.UpperBound 15 4 145)
+'Z15BridgeAudit.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Official10 and Z15BridgeAudit.certified
+
+========================================================================
+Step 2: End-to-end verification in zarankiewicz-16-17-4-lean
+Command:
+  python3 verify.py --official10-dir ../zarankiewicz-15-4-lean/lean/board-check --regenerate
+========================================================================
 $ lean --version
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 PASS trusted statement SHA-256: 310c3a6ed4de4ec0868e881f0d77ad22c26361030f2d19326f2d9cc4e66a3bca
@@ -187,7 +231,7 @@ warning: Zarankiewicz1617/Order17.lean:376:54: Used `tac1 <;> tac2` where `(tac1
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 Build completed successfully (1733 jobs).
-PASS lake build (1.04s)
+PASS lake build (1.46s)
 $ lake env lean official/DirectType.lean
 Zarankiewicz1617.upper163_of_upper145 : LeapsInBounds.Zarankiewicz.UpperBound 15 4 145 →
   LeapsInBounds.Zarankiewicz.UpperBound 16 4 163
@@ -195,10 +239,19 @@ Zarankiewicz1617.upper181_of_upper145 : LeapsInBounds.Zarankiewicz.UpperBound 15
   LeapsInBounds.Zarankiewicz.UpperBound 17 4 181
 'Zarankiewicz1617.upper163_of_upper145' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Zarankiewicz1617.upper181_of_upper145' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS DirectType.lean (1.57s)
-$ lake env lean --run scripts/check_proofs.lean
-Replaying 5908 declarations across 62 proof modules through the Lean 4 kernel...
-PASS kernel replay (5908 declarations accepted by Lean 4.36.0 kernel)
+PASS DirectType.lean (1.84s)
+PASS upstream check_lean.lean SHA-256: 671b5b0594e0d254be960607d185eff8048f878e5aa616d1b549fec0649978dd
+$ lake env printenv LEAN_PATH
+$ lean -R /Users/waydelyle/.t3/scratch/fix_pr1022_zarankiewicz/zarankiewicz-16-17-4-lean/official -o /var/folders/p2/02mmtq5n6hd_g1qs0914zh000000gn/T/tmpf5klyzhn/Official.olean official/Official.lean
+PASS compile Official.lean (1.70s)
+$ lean /var/folders/p2/02mmtq5n6hd_g1qs0914zh000000gn/T/tmpf5klyzhn/OfficialAxioms.lean
+Zarankiewicz1617.official_upper163 : LeapsInBounds.Zarankiewicz.UpperBound 16 4 163
+Zarankiewicz1617.official_upper181 : LeapsInBounds.Zarankiewicz.UpperBound 17 4 181
+'Zarankiewicz1617.official_upper163' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zarankiewicz1617.official_upper181' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --run scripts/check_proofs.lean --official
+Replaying 5910 declarations across 63 proof modules through the Lean 4 kernel...
+PASS kernel replay (5910 declarations accepted by Lean 4.36.0 kernel)
 PASS theorem Zarankiewicz1617.upper163_of_upper145
   module=Zarankiewicz1617.Main syntacticEq=true kernelDefEq=true
   axioms=[Classical.choice, Quot.sound, propext]
@@ -209,16 +262,55 @@ PASS theorem Zarankiewicz1617.upper181_of_upper145
   axioms=[Classical.choice, Quot.sound, propext]
   negative control rejected: UpperBound 17 4 180
   negative control rejected: UpperBound 17 4 182
+PASS theorem Zarankiewicz1617.official_upper163
+  module=Official syntacticEq=true kernelDefEq=true
+  axioms=[Classical.choice, Quot.sound, propext]
+  negative control rejected: UpperBound 16 4 162
+PASS theorem Zarankiewicz1617.official_upper181
+  module=Official syntacticEq=true kernelDefEq=true
+  axioms=[Classical.choice, Quot.sound, propext]
+  negative control rejected: UpperBound 17 4 180
 ALL KERNEL REPLAY, TYPE, AND AXIOM CHECKS PASSED.
-PASS full kernel replay and type/axiom audit (1229.23s)
-ALL VERIFICATION CHECKS PASSED.
-
-========================================================================
-Separate check: C++20 byte-for-byte certificate regeneration (36s)
-Command: python3 -c "import verify; verify.check_regenerate()"
-========================================================================
-$ c++ -O3 -std=c++20 tools/gen_certs.cpp -o <tmp>/gen_certs
-$ <tmp>/gen_certs <tmp>/gen
+PASS full kernel replay and official type/axiom audit (827.34s)
+$ lean --run /var/folders/p2/02mmtq5n6hd_g1qs0914zh000000gn/T/tmpf5klyzhn/UpstreamCheck.lean /var/folders/p2/02mmtq5n6hd_g1qs0914zh000000gn/T/tmpf5klyzhn/claims.json
+Upstream check_lean.lean (check + disallowedAxioms) output: {}
+PASS upstream check_lean.lean functions (132.34s)
+PASS Official.lean bridge + upstream check_lean.lean
+$ c++ -O3 -std=c++20 tools/gen_certs.cpp -o /var/folders/p2/02mmtq5n6hd_g1qs0914zh000000gn/T/tmpdrll8whk/gen_certs
+tools/gen_certs.cpp:393:39: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  393 |                     cnode->cut_rows = move(cut_rows);
+      |                                       ^
+      |                                       std::
+tools/gen_certs.cpp:394:39: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  394 |                     cnode->cut_cols = move(cut_cols);
+      |                                       ^
+      |                                       std::
+tools/gen_certs.cpp:395:48: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  395 |                     node->kids.emplace_back(x, move(cnode));
+      |                                                ^
+      |                                                std::
+tools/gen_certs.cpp:400:48: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  400 |                     node->kids.emplace_back(x, move(child));
+      |                                                ^
+      |                                                std::
+tools/gen_certs.cpp:430:22: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  430 |             t.tree = move(u);
+      |                      ^
+      |                      std::
+tools/gen_certs.cpp:431:29: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  431 |             tasks.push_back(move(t));
+      |                             ^
+      |                             std::
+tools/gen_certs.cpp:435:17: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  435 |             u = move(lnk);
+      |                 ^
+      |                 std::
+tools/gen_certs.cpp:573:40: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  573 |             node->kids.emplace_back(v, move(sub));
+      |                                        ^
+      |                                        std::
+8 warnings generated.
+$ /var/folders/p2/02mmtq5n6hd_g1qs0914zh000000gn/T/tmpdrll8whk/gen_certs /var/folders/p2/02mmtq5n6hd_g1qs0914zh000000gn/T/tmpdrll8whk/gen
 Emitted LookupCommon.lean, Lookup4.lean, Lookup6.lean, Lookup8.lean
 === Generating Case 16 (n=16, delta=10, load>=100, target=164) ===
   DFS done: total_nodes=55297, cuts=34212, terminals=33, tree_size=89509, modes=[1,51277,3986]
@@ -230,24 +322,4 @@ Emitted LookupCommon.lean, Lookup4.lean, Lookup6.lean, Lookup8.lean
   Comp done: 486 terminals, comp_nodes=1329, total_quads=40135
 ALL CERTIFICATES GENERATED SUCCESSFULLY!
 PASS C++20 regeneration matched all 54 generated Lean files byte-for-byte
-
-========================================================================
-Separate check: official/Official.lean interface check (12s)
-Note: Compiled official/Official.lean against a temporary Official10.lean
-interface stub declaring
-  axiom Zarankiewicz15.official_upper145 : LeapsInBounds.Zarankiewicz.UpperBound 15 4 145
-matching yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729
-(lean/optional/Official10.lean) without re-running yuon145's 4-hour
-Board15.ndjson replay.
-========================================================================
-Zarankiewicz1617.official_upper163 : LeapsInBounds.Zarankiewicz.UpperBound 16 4 163
-Zarankiewicz1617.official_upper181 : LeapsInBounds.Zarankiewicz.UpperBound 17 4 181
-'Zarankiewicz1617.official_upper163' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Zarankiewicz15.official_upper145]
-'Zarankiewicz1617.official_upper181' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Zarankiewicz15.official_upper145]
-Upstream check_lean.lean (interface-stub check): {"zarankiewicz-16-4-upper-163":"Proof uses disallowed axioms: [Zarankiewicz15.official_upper145]","zarankiewicz-17-4-upper-181":"Proof uses disallowed axioms: [Zarankiewicz15.official_upper145]"}
+ALL VERIFICATION CHECKS PASSED.
