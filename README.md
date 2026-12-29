@@ -60,11 +60,12 @@ python3 verify.py
 ### Full end-to-end check including `Official10.olean` and `official/Official.lean`
 
 ```bash
+CACHE="$PWD"
 lake exe cache get
 lake build LeapsInBounds Zarankiewicz1617
 git clone https://github.com/yuon145/zarankiewicz-15-4-lean.git ../zarankiewicz-15-4-lean
 git -C ../zarankiewicz-15-4-lean checkout bf61568638dc4dde8e34e8462eccf5438e3e4729
-(cd ../zarankiewicz-15-4-lean && python3 -B verify.py inspect && cd lean && python3 -B check.py build --work work -j 1 && python3 -B official/check_bridge.py . work/olean board-check --mathlib-cache "$OLDPWD")
+(cd ../zarankiewicz-15-4-lean && python3 -B verify.py inspect && cd lean && python3 -B check.py build --work work -j 1 && python3 -B official/check_bridge.py . work/olean board-check --mathlib-cache "$CACHE")
 python3 verify.py --official10-dir ../zarankiewicz-15-4-lean/lean/board-check --regenerate
 ```
 
